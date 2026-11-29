@@ -166,6 +166,32 @@ blockquote {
   border-radius: 0 6px 6px 0;
 }
 
+/* Keep long URLs inside quotes and the HN shortcut beside wrapped titles. */
+.roundup-issue { overflow-wrap: anywhere; }
+.roundup-issue h3:has(> .hn-discussion) {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25em;
+}
+.roundup-issue h3 > a:first-child { min-width: 0; }
+.roundup-issue .hn-discussion {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -0.12em;
+  padding: 0.2em;
+  margin-left: 0.15em;
+  line-height: 1;
+  color: var(--text-muted);
+  border-radius: 3px;
+  text-decoration: none;
+}
+
+.roundup-issue .hn-discussion svg { display: block; width: 0.9em; height: 0.9em; }
+.roundup-issue .hn-discussion:hover { color: var(--accent); background: var(--accent-soft); }
+.roundup-issue .hn-discussion:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
 
 img { max-width: 100%; height: auto; border-radius: 6px; }
