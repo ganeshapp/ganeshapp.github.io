@@ -279,6 +279,27 @@
     var lbCaption = lb.querySelector('.lb-caption');
     var items = [];
     var idx = 0;
+    var opener;
+
+    // Glean writes a standalone image, optionally followed by an italic caption.
+    // Leave existing links, inline images and the original Markdown alone.
+    document.querySelectorAll('.roundup-issue > p > img:only-child').forEach(function (img) {
+      var paragraph = img.parentElement;
+      if (paragraph.textContent.trim() || !img.getAttribute('src') || !/^https?:/i.test(img.src)) return;
+      var link = document.createElement('a');
+      link.className = 'roundup-photo';
+      link.href = img.src;
+      link.setAttribute('data-lightbox', '');
+      link.setAttribute('aria-label', 'Enlarge ' + (img.alt || 'roundup photo'));
+      var next = paragraph.nextElementSibling;
+      var caption = next && next.matches('p') && next.querySelector(':scope > em:only-child');
+      if (caption && next.textContent.trim() === caption.textContent.trim()) {
+        next.classList.add('roundup-caption');
+        link.setAttribute('data-caption', caption.textContent.trim());
+      }
+      paragraph.insertBefore(link, img);
+      link.appendChild(img);
+    });
 
     function showItem() {
       var a = items[idx];
@@ -301,15 +322,20 @@
         lbVideo.removeAttribute('src');
         lbVideo.load();
         lbImg.hidden = false;
+        var thumbnail = a.querySelector('img');
+        lbImg.alt = thumbnail ? thumbnail.alt : '';
         lbImg.src = a.href;
       }
     }
 
     function openLb(i) {
       idx = i;
+      opener = items[i];
       showItem();
+      lb.querySelector('.lb-prev').hidden = lb.querySelector('.lb-next').hidden = items.length < 2;
       lb.hidden = false;
       document.body.style.overflow = 'hidden';
+      lb.querySelector('.lb-close').focus({ preventScroll: true });
     }
 
     function closeLb() {
@@ -320,6 +346,7 @@
       lbVideo.removeAttribute('src');
       lbVideo.load();
       document.body.style.overflow = '';
+      opener.focus({ preventScroll: true });
     }
 
     function step(d) {
@@ -330,7 +357,7 @@
 
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[data-lightbox]');
-      if (!a) return;
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       items = Array.prototype.slice.call(document.querySelectorAll('a[data-lightbox]'));
       openLb(items.indexOf(a));

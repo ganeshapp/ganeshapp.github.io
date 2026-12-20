@@ -192,6 +192,36 @@ blockquote {
 .roundup-issue .hn-discussion:hover { color: var(--accent); background: var(--accent-soft); }
 .roundup-issue .hn-discussion:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+/* Glean publishes standalone Markdown images. Limit both dimensions so tall
+   screenshots fit in the reading flow, including before the viewer loads. */
+.roundup-issue > p > img:only-child,
+.roundup-issue .roundup-photo,
+.roundup-issue .roundup-photo img {
+  display: block;
+  margin-inline: auto;
+  max-width: min(100%, 32rem);
+  max-height: min(27rem, 55vh);
+}
+
+.roundup-issue .roundup-photo {
+  width: fit-content;
+  border-radius: 6px;
+  cursor: zoom-in;
+}
+
+.roundup-issue .roundup-photo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.roundup-issue .roundup-caption {
+  max-width: 32rem;
+  margin: -0.5rem auto 1.2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
 
 img { max-width: 100%; height: auto; border-radius: 6px; }
@@ -464,6 +494,29 @@ th { background: var(--bg-raised); }
 }
 
 .lb-caption[hidden] { display: none; }
+
+/* Keep captions clear of the bottom of tall screenshots in the viewer. */
+body:has(.roundup-issue) .lightbox {
+  flex-direction: column;
+  padding-block: 1rem;
+}
+body:has(.roundup-issue) .lightbox img { min-height: 0; }
+body:has(.roundup-issue) .lightbox button {
+  background: rgba(8, 11, 16, 0.8);
+  border-radius: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  line-height: 1;
+  padding: 0;
+}
+body:has(.roundup-issue) .lb-caption {
+  position: static;
+  transform: none;
+  flex-shrink: 0;
+  max-height: 25vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
 
 .lightbox button {
   position: absolute;
