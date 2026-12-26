@@ -3,7 +3,7 @@ title: "Now"
 permalink: /now/
 ---
 
-*(Last updated: Aug 2026)*  
+*(Last updated: Dec 2026)*  
 
 ## 📍 Where I Am  
 I'm currently based in **Seoul, South Korea** and **Karaikudi, India**. I spend 1-2 months in each location. 
