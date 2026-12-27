@@ -24,7 +24,9 @@ Tal uses [Maia](https://github.com/CSSLab/maia3), a model trained on human games
 
 Stockfish handles the analysis. That gives the app two useful perspectives: a human-like opponent to practise against, and a strong engine to help inspect what happened afterward.
 
-I can take back a move, change sides, or practise from a particular opening. An evaluation bar is available when I want feedback during play, and can stay hidden when I want to work things out myself.
+I can take back a move, change sides, or practise from a particular opening. I can also play with a clock. An evaluation bar is available when I want feedback during play, and can stay hidden when I want to work things out myself.
+
+When a game ends, the result and the reason are shown over the board, and the main button leads to the review. There is no rematch button. That is deliberate: it is too easy to keep playing without ever looking at what went wrong.
 
 ## The review should keep me at the board
 
@@ -44,11 +46,11 @@ Sometimes I want a whole game. Sometimes I want ten minutes on a weakness.
 
 Tal includes **19,050 puzzles**. A local puzzle rating moves up or down with first attempts, and helps choose an appropriate difficulty. I can ask for something easier, or deliberately aim 100 or 200 points above my current level.
 
-There is a mixed queue, where I have to recognise the idea for myself, and themed practice for things such as forks, queen sacrifices, discovered attacks, or mate in two and three. A dashboard breaks down my results by theme, including a radar chart, so I can choose what to practise next. These are my own local training ratings, not a leaderboard.
+There is a mixed queue, where I have to recognise the idea for myself, and themed practice for things such as forks, queen sacrifices, discovered attacks, or mate in two and three. A dashboard breaks down my results by theme, including a radar chart, so I can choose what to practise next. It also shows how many puzzles I have played, how many I solved, and how my rating has moved. These are my own local training ratings, not a leaderboard.
 
-<a href="/assets/images/projects/tal-puzzle-board.png" data-lightbox data-caption="An offline puzzle in Tal" aria-label="Enlarge screenshot: An offline puzzle in Tal"><img src="/assets/images/projects/tal-puzzle-board.png" alt="Tal puzzle board with White to move, a provisional local rating, and hint and solution controls" width="1280" height="800" loading="lazy"></a>
+<a href="/assets/images/projects/tal-puzzle-board.png" data-lightbox data-caption="A wrong move in a Tal puzzle" aria-label="Enlarge screenshot: A wrong move in a Tal puzzle"><img src="/assets/images/projects/tal-puzzle-board.png" alt="Tal puzzle board with a wrong king move marked by a red cross, and a strip of ticks and crosses with rating changes for the session" width="1280" height="800" loading="lazy"></a>
 
-*A puzzle ready to solve. The question mark beside the rating means it is still provisional; this example starts with a fresh practice history.*
+*A wrong move is marked on the board and taken back. The strip shows an example session, puzzle by puzzle, with the rating won or lost. The question mark beside the rating means it is still provisional.*
 
 For a change of pace, Streak keeps going until the first mistake. Storm is a three- or five-minute run that starts with easier puzzles and gets harder as I solve them.
 
@@ -66,18 +68,26 @@ The more interesting difference is where I want it to go.
 
 I named it after **Mikhail Tal** because the chess I want to develop is attacking, imaginative and willing to take a justified risk. I want to notice an unusual sacrifice, generate more than one plausible move, and understand how to keep the initiative alive.
 
-The current app is still a general chess trainer. The Tal-specific work is ahead: positions from his games, exercises that ask for several attacking candidates, practice with sacrifices and compensation, and opponents that give me different human responses to the same idea.
+The first exercises for that are now in the app. **Tal's decisions** has 16 moments from his own games. I look for the move, then compare it with his, with Stockfish's verdict, and with an estimate of how many players of my rating would go wrong in the defence.
 
-I also want the review to ask better questions. What did the sacrifice buy? Could the defender find the necessary reply? Did the attack create lasting pressure, or did it depend on one hopeful trick? An engine score can help answer those questions, but a score alone does not teach me to see the idea in the first place.
+<a href="/assets/images/projects/tal-decision.png" data-lightbox data-caption="Tal's queen sacrifice against Smyslov, 1959" aria-label="Enlarge screenshot: Tal's queen sacrifice against Smyslov, 1959"><img src="/assets/images/projects/tal-decision.png" alt="Tal's move 19.Qxf7 against Smyslov, with Stockfish's evaluation and the replies players rated 1500 are likely to choose" width="1280" height="800" loading="lazy"></a>
+
+*Tal against Smyslov, 1959. Stockfish says the queen sacrifice works. Maia expects 88% of players rated 1500 to go wrong in reply.*
+
+In the **Attack lab** I get a position with a sacrifice in it, and Maia defends. Nobody tells me whether a move was right. I have to win the game.
+
+I want the review to ask better questions too. What did the sacrifice buy? Could the defender find the necessary reply? Did the attack create lasting pressure, or did it depend on one hopeful trick? The review can now estimate how hard a position is to defend for players of a given rating, which helps with the second question. An engine score can help answer the others, but a score alone does not teach me to see the idea in the first place.
+
+There is more to do: exercises that ask for several attacking candidates, a way to return to attacks that ran out of steam, and openings that lead to this kind of position.
 
 That is the direction: **develop creativity and practical attacking judgement**. Keep the analysis honest, while making room to experiment, fail, and discover moves I would otherwise never consider.
 
 ## Try it
 
-The current release is **Tal 0.3.0**:
+The current release is **Tal 0.4.0**:
 
-- **[Download for Mac](https://github.com/ganeshapp/Tal/releases/download/v0.3.0/Tal-0.3.0-arm64.dmg)** — Apple Silicon, macOS 12 or later; about 183 MB. Open the DMG and drag Tal into Applications. This early build is locally signed, but not Apple-notarized.
-- **[Download for Android](https://github.com/ganeshapp/Tal/releases/download/v0.3.0/Tal-0.3.0-android-arm64.apk)** — ARM64 devices running Android 7 or later; about 232 MB. It is an APK to install directly, rather than a Play Store listing.
+- **[Download for Mac](https://github.com/ganeshapp/Tal/releases/download/v0.4.0/Tal-0.4.0-arm64.dmg)** — Apple Silicon, macOS 12 or later; about 184 MB. Open the DMG and drag Tal into Applications. This early build is locally signed, but not Apple-notarized.
+- **[Download for Android](https://github.com/ganeshapp/Tal/releases/download/v0.4.0/Tal-0.4.0-android-arm64.apk)** — ARM64 devices running Android 7 or later; about 234 MB. It is an APK to install directly, rather than a Play Store listing. Install it over an older version to keep your games.
 
 Both include the engines and training data. No sign-in or extra download is needed to start practising.
 
