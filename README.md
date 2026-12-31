@@ -29,6 +29,20 @@ _plugins/     albums generator + baseurl link rewriter (run by GitHub Actions)
 **Easter eggs:** open devtools for a console greeting + a rot13 Fermi question; hover the `gapp` logo to flip it to 갭; on June 12 the title gets a birthday candle and the footer counts days alive; the 404 page generates a fresh Maps puzzle on desktop (30×25, 75 regions, Hard) or Undead on mobile (7×7, Tricky), with touch controls and both site themes. The locally hosted engines and their license are in `assets/puzzles/`.
 
 **Blog post:** drop `YYYY-MM-DD-slug.md` in `_posts/` with `title:` and `date:` front matter.
+An optional `image` path adds a featured image below the header. A mapping with
+`path` and `alt` works too.
+
+**Project:** use `title`, `date`, `excerpt_text`, `teaser` and `permalink` in
+`_projects/`. Optional `project_url`, `source_url` and `download_url` fields
+add links just below the project description.
+
+**YouTube videos:** JekyllPress and Glean can keep writing portable iframe embeds
+in Markdown. At build time the site turns them into linked, lazy-loaded thumbnails.
+Clicking a thumbnail loads the privacy-enhanced YouTube player with native controls
+and preserves the start time. Without JavaScript, the link opens YouTube.
+Set `data-youtube-shape="portrait"` or `"landscape"` on the enclosing div to
+choose a shape. Older Shorts are recognized by their Glean heading link or
+JekyllPress iframe dimensions. Existing issue files can stay untouched.
 
 **Wiki page:** drop a `.md` file straight into `_wiki/` — no folders, no filing decisions. Use normal markdown links (not `[[wikilinks]]`). Front matter needs `title:` and a `permalink:` like `/wiki/Page-Name/` (dashes for spaces). Topic hub pages (Running, Living in Korea, etc.) are just ordinary wiki pages with curated link lists; the start page at `wiki/index.md` links to the hubs. People navigate by hopping links or searching. Former essays now live in the wiki under their relevant topic hubs; the pages in `essays/` only redirect old URLs to their new locations.
 
@@ -69,6 +83,19 @@ alt text. A photo without one shows nothing extra.
 writes albums to this repo through the GitHub API — it compresses and converts the media, numbers
 the files, generates the cover, and commits a whole album in one go.
 
+## Public indexes
+
+The Jekyll build generates three JSON files for the site and its writing apps.
+
+- `search.json` contains the title, public URL, type, text, source `path` and
+  outgoing internal `links` for each searchable entry. Generated albums have no
+  source path. The editor uses the links to find backlinks.
+- `albums/library.json` contains album titles, URLs, summaries, covers and an
+  ordered array of photo URLs and captions. Video-only albums have no cover.
+- `deployment.json` records the GitHub commit and maps public source paths to
+  their actual URLs, including `now.md` and `wiki/index.md`. This file is only
+  generated when the build has a valid `GITHUB_SHA`.
+
 ## Deploying
 
 Built by `.github/workflows/deploy.yml` (GitHub Actions → GitHub Pages). In the repo settings, set **Pages → Source → GitHub Actions**.
@@ -82,6 +109,10 @@ Built by `.github/workflows/deploy.yml` (GitHub Actions → GitHub Pages). In th
 bundle install
 bundle exec jekyll serve
 ```
+
+Run `node --test test/*.test.cjs` for browser behavior. Run
+`bundle exec ruby test/publishing.rb` for a temporary Jekyll build that tests
+the indexes, post and project fields, legacy Shorts and video start times.
 
 ## Analytics
 

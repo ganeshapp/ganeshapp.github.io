@@ -9,6 +9,10 @@ layout: default
       {% if page.tags and page.tags != empty %} &middot; {% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}{% endif %}
     </p>
   </header>
+  {% if page.image %}
+    <img class="post-image" src="{{ page.image.path | default: page.image | relative_url | escape }}"
+         alt="{{ page.image.alt | default: page.title | escape }}">
+  {% endif %}
   {{ content }}
   <nav class="post-nav">
     {% if page.previous %}<a class="post-nav-prev" href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>{% endif %}

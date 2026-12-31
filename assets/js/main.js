@@ -3,6 +3,25 @@
   'use strict';
   var BASE = window.SITE_BASEURL || '';
 
+  /* ---------- click to play ---------- */
+  // A normal YouTube link works without script, in feeds and on modifier-click.
+  // Only the activated thumbnail becomes a player. Keep the direct link below.
+  document.addEventListener('click', function (event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.altKey || event.shiftKey) return;
+    var link = event.target.closest('a.youtube-play[data-player]');
+    if (!link || link.closest('.hover-preview')) return;
+    event.preventDefault();
+    var frame = document.createElement('iframe');
+    frame.title = link.getAttribute('aria-label');
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = link.dataset.player;
+    link.replaceWith(frame);
+    frame.focus({ preventScroll: true });
+  });
+
   /* ---------- theme toggle ---------- */
   var themeBtn = document.getElementById('theme-toggle');
   if (themeBtn) {
