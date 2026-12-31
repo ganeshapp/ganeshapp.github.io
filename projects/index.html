@@ -13,7 +13,8 @@ permalink: /projects/
   {% for project in projects %}
     <a class="card" href="{{ project.url | relative_url }}">
       {% if project.teaser %}
-        <img src="{{ project.teaser | relative_url }}" alt="{{ project.title }}" loading="lazy">
+        <img src="{{ project.teaser | relative_url }}" alt="{{ project.title | escape }}" loading="lazy"
+          {% if project.teaser_y %}style="object-position: center {{ project.teaser_y | plus: 0 }}%"{% endif %}>
       {% else %}
         <div class="no-image">{ }</div>
       {% endif %}

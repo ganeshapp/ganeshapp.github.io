@@ -279,6 +279,19 @@ img { max-width: 100%; height: auto; border-radius: 6px; }
 }
 .project-links a:hover { text-decoration: underline; }
 
+/* One wide screen, or two phone screens that can be opened full size. */
+.project-shots {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  max-width: 35rem;
+  gap: clamp(0.5rem, 2vw, 1.25rem);
+  margin: 1.5rem auto;
+}
+.project-shots:has(> :only-child) { max-width: none; }
+.project-shots img { display: block; width: 100%; }
+.project-shots a { cursor: zoom-in; }
+
 code, pre {
   font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
   font-size: 0.85em;

@@ -300,6 +300,15 @@
     var idx = 0;
     var opener;
 
+    document.querySelectorAll('.project-shots > img').forEach(function (img) {
+      var link = document.createElement('a');
+      link.href = img.src;
+      link.setAttribute('data-lightbox', '');
+      link.setAttribute('aria-label', 'Enlarge ' + img.alt);
+      img.replaceWith(link);
+      link.appendChild(img);
+    });
+
     // Glean writes a standalone image, optionally followed by an italic caption.
     // Leave existing links, inline images and the original Markdown alone.
     document.querySelectorAll('.roundup-issue > p > img:only-child').forEach(function (img) {
