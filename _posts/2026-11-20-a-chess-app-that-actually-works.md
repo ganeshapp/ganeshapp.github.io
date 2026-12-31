@@ -38,4 +38,6 @@ Another thing is to make the app as lite as possible. With so many engines and i
 
 For the design it should focus on functionality and not gaming (like daily check in and other addictive elements). 
 
-In the future, phase 2 can be to nudge the user to play like Tal. Aggressive and Creative. 
+In the future, phase 2 can be to nudge the user to play like Tal. Aggressive and Creative.
+
+**Update** — I finally built the chess app I wanted. And of course, I called it [Tal](/projects/tal/).
