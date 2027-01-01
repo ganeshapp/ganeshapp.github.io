@@ -66,6 +66,21 @@ Dir.mktmpdir("gapp-publishing") do |src|
   write.call("assets/albums/new_trip/0002.jpg", "")
   write.call("assets/albums/new_trip/album.json", JSON.generate(items: { "0002.jpg" => "Arrival" }))
   write.call("assets/albums/clips/0001.mp4", "")
+  write.call("albums/index.html", File.read(File.join(root, "albums/index.html")))
+  %w[ordered fallback malformed portrait].each do |album|
+    %w[0001.jpg 0002.mov 0003.JPG 0004.mp4].each { |name| write.call("assets/albums/#{album}/#{name}", "") }
+  end
+  write.call("assets/albums/ordered/directory.jpg/nested.jpg", "")
+  write.call("assets/albums/ordered/album.json", JSON.generate(
+    order: ["0004.mp4", "0003.JPG", "0004.mp4", "deleted.jpg", "album.json", "directory.jpg",
+            "../new_trip/0002.jpg", nil, 3],
+    cover: "0001.jpg", items: { "0003.JPG" => "Sunrise" }
+  ))
+  write.call("assets/albums/fallback/album.json", JSON.generate(
+    order: %w[0002.mov 0003.JPG], cover: "0002.mov"
+  ))
+  write.call("assets/albums/malformed/album.json", JSON.generate(order: "0003.JPG", cover: "../ordered/0003.JPG"))
+  write.call("assets/albums/portrait/album.json", JSON.generate(cover: "0003.JPG"))
 
   ENV["GITHUB_SHA"] = "a" * 40
   dest = File.join(src, "_site")
@@ -85,6 +100,22 @@ Dir.mktmpdir("gapp-publishing") do |src|
   trip = albums.fetch("New Trip")
   raise "Photo cover" unless trip["cover"] == "/assets/albums/new_trip/0002.jpg"
   raise "Photo caption" unless trip["images"] == [{ "url" => trip["cover"], "caption" => "Arrival" }]
+
+  grid = html.call("albums/ordered").css(".photo-item")
+  raise "Mixed gallery order" unless grid.map { |a| a["href"] } ==
+    %w[0004.mp4 0003.JPG 0001.jpg 0002.mov].map { |name| "/test/assets/albums/ordered/#{name}" }
+  raise "Caption moved" unless grid[1]["data-caption"] == "Sunrise"
+  ordered = albums.fetch("Ordered")
+  raise "Photo library order" unless ordered["images"].map { |img| img["url"] } ==
+    %w[/assets/albums/ordered/0003.JPG /assets/albums/ordered/0001.jpg]
+  raise "Photo library cover" unless ordered["cover"] == "/assets/albums/ordered/0001.jpg"
+  card = html.call("albums").at_css('a[href="/test/albums/ordered/"] img')
+  raise "Album card cover" unless card["src"] == "/test#{ordered['cover']}"
+  raise "First displayed photo" unless albums.fetch("Fallback")["cover"] == "/assets/albums/fallback/0003.JPG"
+  raise "Malformed order or cover" unless albums.fetch("Malformed")["cover"] == "/assets/albums/malformed/0001.jpg"
+  portrait = albums.fetch("Portrait")
+  raise "Cover should not reorder photos" unless portrait["cover"] == "/assets/albums/portrait/0003.JPG" &&
+    portrait["images"].first["url"] == "/assets/albums/portrait/0001.jpg"
 
   project = html.call("projects/demo")
   urls = project.css(".project-links a").map { |a| a["href"] }
