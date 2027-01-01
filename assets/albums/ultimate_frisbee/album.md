@@ -1,0 +1,1 @@
+I started playing ultimate frisbee since 2007. Played for Chennai, then played in Bangalore for WDNN*, a few hat tournament, played for various teams in Singapore, played in Shanghai, played for Nanjing, played in so many places in China and for so many teams, played in Seoul. These days I prefer only Hat tournaments.
